@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>n8n Content Creation - Complete Beginner Guide 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #1a1a1a;
+            line-height: 1.6;
+            margin: 1%;
+            padding-bottom: 2rem;
+        }
+
+        .container {
+            max-width: 100%;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: #ffffff;
+            padding: 1.2rem 1%;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+
+        .content {
+            padding: 1%;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 1.1rem;
+            margin: 1.2rem 0 0.6rem 0;
+            padding-bottom: 0.3rem;
+            border-bottom: 2px solid #667eea;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 0.95rem;
+            margin: 1rem 0 0.5rem 0;
+        }
+
+        h4 {
+            color: #ff6b6b;
+            font-size: 0.88rem;
+            margin: 0.8rem 0 0.4rem 0;
+        }
+
+        p {
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            color: #2d3748;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 4px solid #ff6b6b;
+            padding: 1%;
+            margin: 0.8rem 0;
+            border-radius: 6px;
+        }
+
+        .workflow-step {
+            background: #fff;
+            border: 2px solid #667eea;
+            padding: 1%;
+            margin: 0.6rem 0;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -12px;
+            left: 10px;
+            background: #667eea;
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .step-content {
+            margin-top: 0.8rem;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #68d391;
+            padding: 1%;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            margin: 0.6rem 0;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .tip {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1%;
+            margin: 0.8rem 0;
+            border-radius: 4px;
+        }
+
+        .warning {
+            background: #fee;
+            border-left: 4px solid #dc2626;
+            padding: 1%;
+            margin: 0.8rem 0;
+            border-radius: 4px;
+        }
+
+        .success {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            padding: 1%;
+            margin: 0.8rem 0;
+            border-radius: 4px;
+        }
+
+        .info {
+            background: #dbeafe;
+            border-left: 4px solid #3b82f6;
+            padding: 1%;
+            margin: 0.8rem 0;
+            border-radius: 4px;
+        }
+
+        .icon {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        ul, ol {
+            margin: 0.6rem 0 0.6rem 1.2rem;
+            font-size: 0.9rem;
+            color: #2d3748;
+        }
+
+        li {
+            margin: 0.4rem 0;
+        }
+
+        .tool-badge {
+            display: inline-block;
+            background: #667eea;
+            color: #fff;
+            padding: 0.2rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin: 0.2rem;
+            font-weight: 500;
+        }
+
+        .highlight {
+            background: #fef3c7;
+            padding: 0.1rem 0.3rem;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+
+        .checklist {
+            background: #f0f9ff;
+            padding: 1%;
+            border-radius: 6px;
+            margin: 0.8rem 0;
+        }
+
+        .checklist-item {
+            padding: 0.4rem;
+            margin: 0.3rem 0;
+            border-bottom: 1px solid #e0e7ff;
+        }
+
+        .visual-box {
+            background: #fff;
+            border: 2px dashed #667eea;
+            padding: 1%;
+            margin: 0.8rem 0;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .node-diagram {
+            background: linear-gradient(135deg, #e0e7ff 0%, #f0f9ff 100%);
+            padding: 1%;
+            margin: 0.6rem 0;
+            border-radius: 6px;
+            border: 1px solid #667eea;
+        }
+
+        .arrow {
+            color: #667eea;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 0.3rem 0;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.8rem 0;
+            font-size: 0.85rem;
+        }
+
+        .comparison-table th {
+            background: #667eea;
+            color: white;
+            padding: 0.5rem;
+            text-align: left;
+        }
+
+        .comparison-table td {
+            padding: 0.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f7fafc;
+        }
+
+        .screenshot-placeholder {
+            background: linear-gradient(135deg, #cbd5e0 0%, #e2e8f0 100%);
+            padding: 2rem 1%;
+            text-align: center;
+            border-radius: 6px;
+            margin: 0.8rem 0;
+            color: #4a5568;
+            font-style: italic;
+            border: 2px dashed #a0aec0;
+        }
+
+        .api-key-box {
+            background: #fff5f5;
+            border: 2px solid #fc8181;
+            padding: 1%;
+            border-radius: 6px;
+            margin: 0.8rem 0;
+        }
+
+        .progress-indicator {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.6rem 1%;
+            border-radius: 20px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.1rem;
+            }
+            
+            h2 {
+                font-size: 1rem;
+            }
+            
+            h3 {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 n8n Content Creation Pipelines</h1>
+            <div class="subtitle">Complete Beginner's Guide 2026</div>
+        </header>
+
+        <div class="content">
+            <div class="card">
+                <h3>👋 Welcome, Complete Beginner!</h3>
+                <p>This guide assumes you've NEVER used n8n before. We'll walk through everything step-by-step, from installation to your first automated content pipeline. No prior knowledge needed!</p>
+            </div>
+
+            <div class="progress-indicator">
+                📍 Your Journey: 0% → 100% in 8 Sections
+            </div>
+
+            <!-- TABLE OF CONTENTS -->
+            <h2>📚 What You'll Learn (Table of Contents)</h2>
+            <div class="checklist">
+                <div class="checklist-item">✓ Section 1: What is n8n & Why Use It?</div>
+                <div class="checklist-item">✓ Section 2: Installing n8n (Step-by-Step)</div>
+                <div class="checklist-item">✓ Section 3: Understanding the Interface</div>
+                <div class="checklist-item">✓ Section 4: Getting API Keys & Authentication</div>
+                <div class="checklist-item">✓ Section 5: Building Your First Workflow</div>
+                <div class="checklist-item">✓ Section 6: 5 Complete Content Pipelines</div>
+                <div class="checklist-item">✓ Section 7: Testing & Troubleshooting</div>
+                <div class="checklist-item">✓ Section 8: Going Live & Maintenance</div>
+            </div>
+
+            <!-- SECTION 1 -->
+            <h2>📖 Section 1: What is n8n & Why Use It?</h2>
+
+            <h3>What is n8n?</h3>
+            <p>n8n (pronounced "n-eight-n") is like having a digital assistant that connects all your online tools together. Think of it as LEGO blocks for the internet—each block is an app (Twitter, Gmail, WordPress), and n8n lets you snap them together to automate tasks.</p>
+
+            <div class="info">
+                <div class="icon">💡 Real-World Example:</div>
+                <p style="margin-top: 0.4rem; margin-bottom: 0;"><strong>Without n8n:</strong> You write a blog post, then manually copy it to Twitter, reformat for Instagram, paste into your newsletter, and schedule 5 social posts. Takes 2 hours.</p>
+                <p style="margin-top: 0.5rem; margin-bottom: 0;"><strong>With n8n:</strong> You press "Publish" on your blog. n8n automatically does all the above in 30 seconds while you focus on creating more content.</p>
+            </div>
+
+            <h3>Why n8n for Small Business Owners?</h3>
+            <ul>
+                <li><strong>Cost:</strong> Free forever (self-hosted) or $20/month (cloud). Competitors charge $100-500/month</li>
+                <li><strong>Ownership:</strong> You control your data. No lock-in to expensive platforms</li>
+                <li><strong>Flexibility:</strong> Connect 400+ apps without coding</li>
+                <li><strong>Time Savings:</strong> Average user saves 10-15 hours/week on repetitive tasks</li>
+            </ul>
+
+            <h3>What is a "Workflow"?</h3>
+            <div class="visual-box">
+                <p><strong>A workflow is a series of connected steps:</strong></p>
+                <div class="node-diagram">
+                    <div>📥 TRIGGER (When this happens...)</div>
+                    <div class="arrow">↓</div>
+                    <div>⚙️ ACTION (Do this...)</div>
+                    <div class="arrow">↓</div>
+                    <div>📤 OUTPUT (Then send here)</div>
+                </div>
+            </div>
+
+            <div class="tip">
+                <div class="icon">🎯 Key Concept:</div>
+                <p style="margin-top: 0.4rem; margin-bottom: 0;">Each box in the diagram is called a "NODE". A workflow is just nodes connected in order. That's it!</p>
+            </div>
+
+            <!-- SECTION 2 -->
+            <h2>🚀 Section 2: Installing n8n (Step-by-Step)</h2>
+
+            <h3>Choose Your Installation Method</h3>
+            <p>You have 3 options. We recommend starting with Option 1 (easiest).</p>
+
+            <div class="workflow-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>OPTION 1: Desktop App (Easiest - Recommended for Beginners)</h3>
+                    <p><strong>Time: 3 minutes</strong></p>
+                    
+                    <h4>For Windows:</h4>
+                    <ol>
+                        <li>Go to <strong>n8n.io/download</strong></li>
+                        <li>Click "Download for Windows"</li>
+                        <li>Run the .exe file when download completes</li>
+                        <li>Follow installation wizard (just click Next, Next, Install)</li>
+                        <li>n8n will open automatically at <strong>localhost:5678</strong></li>
+                    </ol>
+
+                    <h4>For Mac:</h4>
+                    <ol>
+                        <li>Go to <strong>n8n.io/download</strong></li>
+                        <li>Click "Download for Mac"</li>
+                        <li>Open the .dmg file</li>
+                        <li>Drag n8n icon to Applications folder</li>
+                        <li>Open n8n from Applications</li>
+                        <li>If you see "unverified developer" warning: Right-click app → Open → Open anyway</li>
+                    </ol>
+
+                    <div class="success">
+                        <div class="icon">✅ Success Check:</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">Your browser should open automatically showing the n8n welcome screen. Bookmark this page!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>OPTION 2: Cloud Version (Easiest Setup, Monthly Fee)</h3>
+                    <p><strong>Cost: $20/month | Time: 2 minutes</strong></p>
+                    
+                    <ol>
+                        <li>Go to <strong>n8n.cloud</strong></li>
+                        <li>Click "Start Free Trial" (14 days free)</li>
+                        <li>Enter your email and create password</li>
+                        <li>Verify email (check inbox/spam)</li>
+                        <li>You'll be in the n8n workspace immediately</li>
+                    </ol>
+
+                    <div class="info">
+                        <div class="icon">💳 Pricing Note:</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">No credit card needed for trial. After 14 days, it's $20/month for unlimited workflows. Cancel anytime.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>OPTION 3: Self-Hosted (Free Forever, Requires Tech Setup)</h3>
+                    <p><strong>Cost: $0 | Time: 15-30 minutes</strong></p>
+
+                    <h4>Prerequisites:</h4>
+                    <ul>
+                        <li>You need Node.js installed (version 18 or higher)</li>
+                        <li>Basic command line familiarity</li>
+                    </ul>
+
+                    <h4>Step 1: Install Node.js</h4>
+                    <div class="info">
+                        <p>Go to <strong>nodejs.org</strong> → Download the LTS version (green button) → Run installer</p>
+                    </div>
+
+                    <h4>Step 2: Install n8n via Command Line</h4>
+                    <p><strong>Windows:</strong> Press Win+R, type "cmd", press Enter</p>
+                    <p><strong>Mac:</strong> Press Cmd+Space, type "terminal", press Enter</p>
+                    
+                    <p>Then paste this command:</p>
+                    <div class="code-block">npm install n8n -g</div>
+                    <p>Wait 2-3 minutes for installation...</p>
+
+                    <h4>Step 3: Start n8n</h4>
+                    <div class="code-block">n8n start</div>
+                    <p>You'll see: "Editor is now accessible via: http://localhost:5678"</p>
+
+                    <div class="tip">
+                        <div class="icon">🔄 Every Time You Want to Use n8n:</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">Open terminal/cmd → Type "n8n start" → Wait 10 seconds → Open browser to localhost:5678</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning">
+                <div class="icon">⚠️ Stuck on Installation?</div>
+                <p style="margin-top: 0.4rem; margin-bottom: 0;">Join n8n Discord (discord.gg/n8n) → #help channel → Post your error message. Community responds within 1 hour usually!</p>
+            </div>
+
+            <!-- SECTION 3 -->
+            <h2>🖥️ Section 3: Understanding the n8n Interface</h2>
+
+            <div class="screenshot-placeholder">
+                [Imagine n8n interface here]<br>
+                Main canvas in center | Node panel on left | Settings on right
+            </div>
+
+            <h3>The Main Components</h3>
+
+            <div class="node-diagram">
+                <h4>1️⃣ LEFT SIDEBAR: Node Library</h4>
+                <p>This is your toolbox. Every app/service appears here as a "node".</p>
+                <ul>
+                    <li><strong>Trigger Nodes:</strong> Start your workflow (RSS, Webhook, Schedule)</li>
+                    <li><strong>Action Nodes:</strong> Do something (Post to Twitter, Send Email)</li>
+                    <li><strong>Core Nodes:</strong> Basic operations (If/Then, Merge, Split)</li>
+                </ul>
+            </div>
+
+            <div class="node-diagram">
+                <h4>2️⃣ CENTER CANVAS: Workflow Builder</h4>
+                <p>Drag nodes here and connect them with lines.</p>
+                <ul>
+                    <li>Click a node to configure it</li>
+                    <li>Drag from the small circle on right side to connect to next node</li>
+                    <li>Double-click canvas to add a new node</li>
+                </ul>
+            </div>
+
+            <div class="node-diagram">
+                <h4>3️⃣ RIGHT PANEL: Node Settings</h4>
+                <p>When you click a node, settings appear here.</p>
+                <ul>
+                    <li><strong>Parameters:</strong> What the node should do</li>
+                    <li><strong>Credentials:</strong> Login info for that service</li>
+                    <li><strong>Options:</strong> Advanced settings (usually can ignore)</li>
+                </ul>
+            </div>
+
+            <div class="node-diagram">
+                <h4>4️⃣ TOP TOOLBAR</h4>
+                <ul>
+                    <li><strong>Execute Workflow:</strong> Test your entire workflow</li>
+                    <li><strong>Save:</strong> Always save your work!</li>
+                    <li><strong>Active Toggle:</strong> Turn workflow on/off</li>
+                    <li><strong>Executions:</strong> See history of past runs</li>
+                </ul>
+            </div>
+
+            <h3>Your First 5 Minutes in n8n</h3>
+            <div class="checklist">
+                <div class="checklist-item">1. Look at the left sidebar - scroll through available nodes</div>
+                <div class="checklist-item">2. Type "Twitter" in search box - see what appears</div>
+                <div class="checklist-item">3. Click "Templates" at top - browse pre-made workflows</div>
+                <div class="checklist-item">4. Click any template → "Use This Workflow" to import it</div>
+                <div class="checklist-item">5. Click around nodes to see how they're configured</div>
+            </div>
+
+            <div class="tip">
+                <div class="icon">🎓 Learning Tip:</div>
+                <p style="margin-top: 0.4rem; margin-bottom: 0;">Don't build from scratch yet! Import 2-3 templates and study how they work. It's like learning to cook by following recipes first.</p>
+            </div>
+
+            <!-- SECTION 4 -->
+            <h2>🔑 Section 4: Getting API Keys & Authentication</h2>
+
+            <div class="warning">
+                <div class="icon">🚨 CRITICAL SECTION - Don't Skip!</div>
+                <p style="margin-top: 0.4rem; margin-bottom: 0;">90% of beginner errors come from incorrect authentication. Follow these steps exactly.</p>
+            </div>
+
+            <h3>What is an API Key?</h3>
+            <p>An API key is like a special password that lets n8n access your accounts (Twitter, Gmail, etc.) on your behalf. It's NOT your regular password—it's a long random string.</p>
+
+            <div class="info">
+                <div class="icon">🔒 Security Note:</div>
+                <p style="margin-top: 0.4rem; margin-bottom: 0;">API keys are safe. If compromised, you can revoke them without changing your main password. Never share your API keys publicly!</p>
+            </div>
+
+            <h3>How to Get API Keys (Step-by-Step for Each Service)</h3>
+
+            <!-- TWITTER API -->
+            <div class="workflow-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Twitter/X API Key</h3>
+                    
+                    <h4>Step 1: Apply for Developer Account</h4>
+                    <ol>
+                        <li>Go to <strong>developer.twitter.com</strong></li>
+                        <li>Click "Sign Up" (use your Twitter account)</li>
+                        <li>Click "Apply for a Developer Account"</li>
+                        <li>Select "Hobbyist" → "Making a bot"</li>
+                        <li>Fill out form (be honest, mention n8n automation)</li>
+                        <li>Wait 1-24 hours for approval email</li>
+                    </ol>
+
+                    <h4>Step 2: Create App</h4>
+                    <ol>
+                        <li>Once approved, go to Developer Portal</li>
+                        <li>Click "Create Project"</li>
+                        <li>Name: "n8n Content Automation"</li>
+                        <li>Use case: "Posting content automatically"</li>
+                        <li>Click "Create App"</li>
+                    </ol>
+
+                    <h4>Step 3: Get Your Keys</h4>
+                    <ol>
+                        <li>You'll see: API Key, API Secret, Bearer Token</li>
+                        <li>Copy these to a safe text file (you'll need them in n8n)</li>
+                        <li>Click "Settings" → Enable "Read and Write" permissions</li>
+                    </ol>
+
+                    <div class="api-key-box">
+                        <p><strong>Save these 3 things:</strong></p>
+                        <div class="code-block">API Key: aBcD1234eFgH5678...
+API Secret: xYz9876WvUt5432...
+Bearer Token: AAAAAAAAAAAAAAAAAAAAALonGString...</div>
+                    </div>
+
+                    <h4>Step 4: Add to n8n</h4>
+                    <ol>
+                        <li>In n8n, add a Twitter node</li>
+                        <li>Click "Select Credential" → "Create New"</li>
+                        <li>Paste API Key into "Consumer Key" field</li>
+                        <li>Paste API Secret into "Consumer Secret" field</li>
+                        <li>Paste Bearer Token into "Access Token" field</li>
+                        <li>Click "Save"</li>
+                    </ol>
+
+                    <div class="success">
+                        <div class="icon">✅ Test Your Connection:</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">Set the Twitter node to "Get User" and enter your Twitter handle. Click "Execute Node". If you see your profile info, it works!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OPENAI API -->
+            <div class="workflow-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>OpenAI API Key (for ChatGPT/GPT-4)</h3>
+                    
+                    <ol>
+                        <li>Go to <strong>platform.openai.com</strong></li>
+                        <li>Sign up or log in</li>
+                        <li>Click your profile icon (top right) → "View API Keys"</li>
+                        <li>Click "Create New Secret Key"</li>
+                        <li>Name it "n8n workflows"</li>
+                        <li>Copy the key (starts with "sk-...")</li>
+                    </ol>
+
+                    <div class="api-key-box">
+                        <p><strong>Your key looks like:</strong></p>
+                        <div class="code-block">sk-proj-abcdef1234567890ABCDEF...</div>
+                        <p style="margin-top: 0.5rem;"><strong>⚠️ YOU CAN ONLY SEE THIS ONCE!</strong> Copy it immediately.</p>
+                    </div>
+
+                    <h4>Add to n8n:</h4>
+                    <ol>
+                        <li>Add "OpenAI" node in workflow</li>
+                        <li>Click "Select Credential" → "Create New"</li>
+                        <li>Paste your API key</li>
+                        <li>Click "Save"</li>
+                    </ol>
+
+                    <div class="info">
+                        <div class="icon">💰 Pricing:</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">OpenAI charges per use. For small businesses: ~$5-15/month. You must add payment info at platform.openai.com/account/billing</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANTHROPIC CLAUDE -->
+            <div class="workflow-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Anthropic Claude API Key (Alternative to OpenAI)</h3>
+                    
+                    <ol>
+                        <li>Go to <strong>console.anthropic.com</strong></li>
+                        <li>Sign up for account</li>
+                        <li>Click "Get API Keys"</li>
+                        <li>Click "Create Key"</li>
+                        <li>Name it "n8n automation"</li>
+                        <li>Copy the key (starts with "sk-ant-...")</li>
+                    </ol>
+
+                    <h4>Add to n8n:</h4>
+                    <ol>
+                        <li>Add "HTTP Request" node (there's no dedicated Claude node yet)</li>
+                        <li>Method: POST</li>
+                        <li>URL: https://api.anthropic.com/v1/messages</li>
+                        <li>Authentication: Header Auth</li>
+                        <li>Name: x-api-key</li>
+                        <li>Value: Your API key</li>
+                    </ol>
+
+                    <div class="tip">
+                        <div class="icon">🆚 Claude vs GPT:</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">Claude is often better for longer content and follows instructions more precisely. GPT-4 is faster. Try both!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GOOGLE/GMAIL -->
+            <div class="workflow-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Google/Gmail API (OAuth - Easier!)</h3>
+                    
+                    <p>Good news: Google uses OAuth, which means you don't need to copy/paste keys!</p>
+
+                    <ol>
+                        <li>In n8n, add "Gmail" or "Google Sheets" node</li>
+                        <li>Click "Select Credential" → "Create New"</li>
+                        <li>Click "Connect My Account"</li>
+                        <li>Pop-up opens → Log in to Google</li>
+                        <li>Grant permissions when asked</li>
+                        <li>That's it! Automatically connected</li>
+                    </ol>
+
+                    <div class="success">
+                        <div class="icon">✨ Why OAuth is Better:</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">No copying keys. Just click, log in, done. Works for: Google, Facebook, LinkedIn, Slack, Dropbox, and 100+ services.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WORDPRESS -->
+            <div class="workflow-step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>WordPress API</h3>
+                    
+                    <h4>Step 1: Enable REST API (usually already on)</h4>
+                    <ol>
+                        <li>Log in to WordPress admin</li>
+                        <li>Go to Plugins → Add New</li>
+                        <li>Search "Application Passwords"</li>
+                        <li>Install and Activate</li>
+                    </ol>
+
+                    <h4>Step 2: Create App Password</h4>
+                    <ol>
+                        <li>Go to Users → Profile</li>
+                        <li>Scroll to "Application Passwords"</li>
+                        <li>Name: "n8n automation"</li>
+                        <li>Click "Add New Application Password"</li>
+                        <li>Copy the generated password</li>
+                    </ol>
+
+                    <h4>Step 3: Add to n8n</h4>
+                    <ol>
+                        <li>Add "WordPress" node</li>
+                        <li>URL: Your site (example.com)</li>
+                        <li>Username: Your WordPress username</li>
+                        <li>Password: The app password you just created</li>
+                    </ol>
+                </div>
+            </div>
+
+            <h3>Quick Reference: Where to Get API Keys</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Service</th>
+                    <th>Where to Get Key</th>
+                    <th>Type</th>
+                </tr>
+                <tr>
+                    <td>Twitter/X</td>
+                    <td>developer.twitter.com</td>
+                    <td>API Key</td>
+                </tr>
+                <tr>
+                    <td>OpenAI</td>
+                    <td>platform.openai.com</td>
+                    <td>API Key</td>
+                </tr>
+                <tr>
+                    <td>Claude</td>
+                    <td>console.anthropic.com</td>
+                    <td>API Key</td>
+                </tr>
+                <tr>
+                    <td>Gmail</td>
+                    <td>In n8n (OAuth)</td>
+                    <td>OAuth</td>
+                </tr>
+                <tr>
+                    <td>Facebook</td>
+                    <td>developers.facebook.com</td>
+                    <td>OAuth</td>
+                </tr>
+                <tr>
+                    <td>LinkedIn</td>
+                    <td>In n8n (OAuth)</td>
+                    <td>OAuth</td>
+                </tr>
+                <tr>
+                    <td>Slack</td>
+                    <td>api.slack.com</td>
+                    <td>OAuth</td>
+                </tr>
+                <tr>
+                    <td>Mailchimp</td>
+                    <td>In n8n (OAuth)</td>
+                    <td>OAuth</td>
+                </tr>
+            </table>
+
+            <!-- SECTION 5 -->
+            <h2>🎯 Section 5: Building Your First Workflow</h2>
+
+            <div class="progress-indicator">
+                🎉 You're ready to build! Let's create a simple 3-node workflow.
+            </div>
+
+            <h3>PROJECT: Auto-Tweet Your New Blog Posts</h3>
+            <p>Every time you publish a blog post, n8n will automatically post it to Twitter with a summary.</p>
+
+            <div class="workflow-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>STEP 1: Add the Trigger (RSS Feed)</h3>
+                    
+                    <h4>What it does:</h4>
+                    <p>Checks your blog every hour for new posts.</p>
+
+                    <h4>How to add it:</h4>
+                    <ol>
+                        <li>Click the "+" button on canvas (or double-click empty space)</li>
+                        <li>Search for "RSS"</li>
+                        <li>Click "RSS Feed Read"</li>
+                    </ol>
+
+                    <h4>Configure it:</h4>
+                    <ol>
+                        <li><strong>URL:</strong> Your blog's RSS feed (usually: yoursite.com/feed or yoursite.com/rss)</li>
+                        <li><strong>Poll Times:</strong> Every 1 hour (default is fine)</li>
+                        <li>Leave everything else as default</li>
+                        <li>Click "Execute Node" to test</li>
+                    </ol>
+
+                    <div class="success">
+                        <div class="icon">✅ Success looks like:</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">You'll see your latest blog post title, link, and content appear in the output panel below the node.</p>
+                    </div>
+
+                    <div class="tip">
+                        <div class="icon">❓ Can't find your RSS feed?</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">WordPress: Add /feed to your URL<br>
+                        Ghost: Add /rss/ to your URL<br>
+                        Webflow: Settings → SEO → Enable RSS</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>STEP 2: Add AI Processing (OpenAI)</h3>
+                    
+                    <h4>What it does:</h4>
+                    <p>Takes your blog post and creates a Twitter-friendly summary.</p>
+
+                    <h4>How to add it:</h4>
+                    <ol>
+                        <li>Click the small circle on the right side of RSS node</li>
+                        <li>Drag to empty space</li>
+                        <li>Search for "OpenAI"</li>
+                        <li>Select "OpenAI Chat Model"</li>
+                    </ol>
+
+                    <h4>Configure it:</h4>
+                    <ol>
+                        <li><strong>Credential:</strong> Select the OpenAI credential you created earlier</li>
+                        <li><strong>Model:</strong> gpt-4o-mini (cheapest, good enough)</li>
+                        <li><strong>Prompt:</strong> Paste this:</li>
+                    </ol>
+
+                    <div class="code-block">Summarize this blog post in 240 characters max. Make it engaging for Twitter. Include 2 relevant hashtags.
+
+Blog Title: {{$json.title}}
+Blog Content: {{$json.content}}</div>
+
+                    <div class="info">
+                        <div class="icon">🔍 What is {{$json.title}}?</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">This is n8n's way of saying "grab the title from the previous node". The {{...}} syntax pulls data from earlier steps.</p>
+                    </div>
+
+                    <ol start="4">
+                        <li>Click "Execute Node"</li>
+                        <li>You should see a tweet-sized summary appear</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>STEP 3: Add the Action (Twitter)</h3>
+                    
+                    <h4>What it does:</h4>
+                    <p>Posts the summary to your Twitter account.</p>
+
+                    <h4>How to add it:</h4>
+                    <ol>
+                        <li>Drag from OpenAI node to empty space</li>
+                        <li>Search for "Twitter"</li>
+                        <li>Select "Twitter V2"</li>
+                    </ol>
+
+                    <h4>Configure it:</h4>
+                    <ol>
+                        <li><strong>Credential:</strong> Select your Twitter credential</li>
+                        <li><strong>Operation:</strong> "Create a Tweet"</li>
+                        <li><strong>Text:</strong> Click the field, then click the variable icon (looks like "〒")</li>
+                        <li>From dropdown, select: <strong>Output → message → content</strong></li>
+                        <li>Add your blog link on a new line:</li>
+                    </ol>
+
+                    <div class="code-block">{{$json.message.content}}
+
+Read more: {{$node["RSS Feed Read"].json.link}}</div>
+
+                    <ol start="6">
+                        <li>Click "Execute Node"</li>
+                        <li>Check Twitter - your post should be live!</li>
+                    </ol>
+
+                    <div class="success">
+                        <div class="icon">🎉 YOU DID IT!</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">You just built your first automation! Now let's activate it.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>STEP 4: Save and Activate</h3>
+                    
+                    <ol>
+                        <li>Click "Save" button (top right)</li>
+                        <li>Name your workflow: "Blog to Twitter Auto-Post"</li>
+                        <li>Toggle the "Active" switch to ON</li>
+                        <li>You'll see a green dot appear</li>
+                    </ol>
+
+                    <div class="tip">
+                        <div class="icon">✨ What happens now:</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">Every hour, n8n checks your blog. When a new post appears, it automatically creates and posts a tweet. You can go to sleep, and your content keeps marketing itself!</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Understanding Data Flow (The {{$json}} Mystery Solved)</h3>
+
+            <div class="visual-box">
+                <h4>How Data Moves Between Nodes:</h4>
+                <div class="node-diagram">
+                    <div>📥 Node 1: RSS Feed<br><small>Outputs: {title: "My Blog Post", content: "..."}</small></div>
+                    <div class="arrow">↓ This data flows to next node ↓</div>
+                    <div>⚙️ Node 2: OpenAI<br><small>Can access: {{$json.title}} and {{$json.content}}</small></div>
+                    <div class="arrow">↓ AI creates new data ↓</div>
+                    <div>📤 Node 3: Twitter<br><small>Can access data from both previous nodes</small></div>
+                </div>
+            </div>
+
+            <div class="info">
+                <div class="icon">🎓 Key Concept: Variables</div>
+                <ul style="margin-top: 0.5rem; margin-bottom: 0;">
+                    <li><strong>{{$json.fieldName}}</strong> = Data from previous node</li>
+                    <li><strong>{{$node["Node Name"].json.fieldName}}</strong> = Data from specific node</li>
+                    <li><strong>{{$now}}</strong> = Current date/time</li>
+                    <li><strong>{{$workflow.name}}</strong> = Your workflow's name</li>
+                </ul>
+            </div>
+
+            <!-- SECTION 6 -->
+            <h2>🚀 Section 6: 5 Complete Content Pipelines</h2>
+
+            <p>Now that you understand the basics, here are 5 production-ready workflows you can build. Each includes every node configuration.</p>
+
+            <!-- PIPELINE 1 -->
+            <div class="workflow-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>📱 PIPELINE: Multi-Platform Social Media Post</h3>
+                    <p><strong>Goal:</strong> Write once in Google Docs, post to 4 platforms with optimized formats</p>
+
+                    <h4>Workflow Structure:</h4>
+                    <div class="node-diagram">
+                        <div>1. Google Drive Trigger (watches folder)</div>
+                        <div class="arrow">↓</div>
+                        <div>2. Extract Text (from Google Doc)</div>
+                        <div class="arrow">↓</div>
+                        <div>3. OpenAI (create 4 versions)</div>
+                        <div class="arrow">↓</div>
+                        <div>4. Split Into Branches</div>
+                        <div class="arrow">↓↓↓↓</div>
+                        <div>5a. Twitter | 5b. LinkedIn | 5c. Instagram | 5d. Facebook</div>
+                    </div>
+
+                    <h4>Node-by-Node Setup:</h4>
+
+                    <p><strong>Node 1: Google Drive Trigger</strong></p>
+                    <ul>
+                        <li>Type: Google Drive Trigger</li>
+                        <li>Trigger On: File Created</li>
+                        <li>Folder: Create a folder called "Social Posts" in Google Drive, get its ID from URL</li>
+                        <li>Poll interval: 5 minutes</li>
+                    </ul>
+
+                    <p><strong>Node 2: Google Docs</strong></p>
+                    <ul>
+                        <li>Type: Google Docs</li>
+                        <li>Operation: Get Document</li>
+                        <li>Document ID: {{$json.id}}</li>
+                    </ul>
+
+                    <p><strong>Node 3: OpenAI</strong></p>
+                    <ul>
+                        <li>Type: OpenAI</li>
+                        <li>Model: gpt-4o</li>
+                        <li>Prompt:</li>
+                    </ul>
+                    <div class="code-block">Create 4 versions of this content for different platforms:
+
+1. Twitter: 260 chars, casual tone, 2 hashtags
+2. LinkedIn: Professional, 150 words, paragraph format
+3. Instagram: Engaging, 120 words, 5-7 hashtags, emoji
+4. Facebook: Conversational, 100 words, question to engage
+
+Content: {{$json.body.content[0].paragraph.elements[0].textRun.content}}
+
+Format response as JSON:
+{
+  "twitter": "...",
+  "linkedin": "...",
+  "instagram": "...",
+  "facebook": "..."
+}</div>
+
+                    <p><strong>Node 4: Code Node (Parse JSON)</strong></p>
+                    <ul>
+                        <li>Type: Code</li>
+                        <li>Code:</li>
+                    </ul>
+                    <div class="code-block">const response = JSON.parse($input.item.json.message.content);
+return [
+  { json: { platform: 'twitter', text: response.twitter } },
+  { json: { platform: 'linkedin', text: response.linkedin } },
+  { json: { platform: 'instagram', text: response.instagram } },
+  { json: { platform: 'facebook', text: response.facebook } }
+];</div>
+
+                    <p><strong>Node 5a-5d: Social Media Posts</strong></p>
+                    <ul>
+                        <li>Connect 4 separate nodes (Twitter, LinkedIn, Instagram, Facebook)</li>
+                        <li>Each uses {{$json.text}} for the post content</li>
+                        <li>Set operation to "Create Post" for each</li>
+                    </ul>
+
+                    <div class="tip">
+                        <div class="icon">⏰ Time Saver:</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">This workflow saves 2 hours per post. Write once, publish everywhere in 30 seconds.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PIPELINE 2 -->
+            <div class="workflow-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>🎥 PIPELINE: Blog Post to Video Summary</h3>
+                    <p><strong>Goal:</strong> Auto-create a 60-second video from your blog post for TikTok/YouTube Shorts</p>
+
+                    <h4>Workflow Structure:</h4>
+                    <div class="node-diagram">
+                        <div>1. RSS Trigger (new blog post)</div>
+                        <div class="arrow">↓</div>
+                        <div>2. OpenAI (extract key points + script)</div>
+                        <div class="arrow">↓</div>
+                        <div>3. ElevenLabs (text-to-speech)</div>
+                        <div class="arrow">↓</div>
+                        <div>4. Canva API (generate visuals)</div>
+                        <div class="arrow">↓</div>
+                        <div>5. Merge video + audio</div>
+                        <div class="arrow">↓</div>
+                        <div>6. Upload to YouTube/TikTok</div>
+                    </div>
+
+                    <h4>Node-by-Node Setup:</h4>
+
+                    <p><strong>Node 1: RSS Trigger</strong></p>
+                    <ul>
+                        <li>Type: RSS Read</li>
+                        <li>URL: Your blog RSS feed</li>
+                        <li>Poll: Every 1 hour</li>
+                    </ul>
+
+                    <p><strong>Node 2: OpenAI (Script Generator)</strong></p>
+                    <ul>
+                        <li>Type: OpenAI Chat</li>
+                        <li>Model: gpt-4o</li>
+                        <li>Prompt:</li>
+                    </ul>
+                    <div class="code-block">Create a 60-second video script from this blog post:
+
+Title: {{$json.title}}
+Content: {{$json.content}}
+
+Requirements:
+- Hook in first 3 seconds
+- 3 main points (15 seconds each)
+- Call-to-action at end
+- Conversational, energetic tone
+- Total: ~150 words
+
+Format: Just the script text, no stage directions.</div>
+
+                    <p><strong>Node 3: ElevenLabs (Voiceover)</strong></p>
+                    <ul>
+                        <li>Type: HTTP Request</li>
+                        <li>Method: POST</li>
+                        <li>URL: https://api.elevenlabs.io/v1/text-to-speech/VOICE_ID</li>
+                        <li>Headers: xi-api-key: YOUR_ELEVENLABS_KEY</li>
+                        <li>Body (JSON):</li>
+                    </ul>
+                    <div class="code-block">{
+  "text": "{{$json.message.content}}",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  }
+}</div>
+
+                    <p><strong>Node 4: Save Audio File</strong></p>
+                    <ul>
+                        <li>Type: Write Binary File</li>
+                        <li>File path: /tmp/voiceover_{{$json.id}}.mp3</li>
+                        <li>Data: {{$binary.data}}</li>
+                    </ul>
+
+                    <p><strong>Node 5: Generate Captions Image</strong></p>
+                    <ul>
+                        <li>Type: HTTP Request (Canva API or use DALL-E)</li>
+                        <li>Create 3 simple text slides with your key points</li>
+                        <li>Or use a template service like Headliner.app</li>
+                    </ul>
+
+                    <div class="info">
+                        <div class="icon">🎬 Alternative: Simpler Version</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">Skip video creation. Just post the voiceover as an audio clip with a static image to YouTube/Spotify. Still valuable content!</p>
+                    </div>
+
+                    <p><strong>Node 6: YouTube Upload</strong></p>
+                    <ul>
+                        <li>Type: YouTube</li>
+                        <li>Operation: Upload Video</li>
+                        <li>Title: {{$node["RSS"].json.title}} - Quick Summary</li>
+                        <li>Description: Link to full blog post</li>
+                        <li>File: Your merged video file</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PIPELINE 3 -->
+            <div class="workflow-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>📧 PIPELINE: Weekly Newsletter Automation</h3>
+                    <p><strong>Goal:</strong> Auto-curate industry news and send to subscribers every Monday 6 AM</p>
+
+                    <h4>Workflow Structure:</h4>
+                    <div class="node-diagram">
+                        <div>1. Schedule Trigger (Monday 6 AM)</div>
+                        <div class="arrow">↓</div>
+                        <div>2. RSS Aggregator (pull from 5 news sources)</div>
+                        <div class="arrow">↓</div>
+                        <div>3. OpenAI (summarize each article)</div>
+                        <div class="arrow">↓</div>
+                        <div>4. HTML Template Builder</div>
+                        <div class="arrow">↓</div>
+                        <div>5. Mailchimp/SendGrid (send newsletter)</div>
+                    </div>
+
+                    <h4>Node-by-Node Setup:</h4>
+
+                    <p><strong>Node 1: Schedule Trigger</strong></p>
+                    <ul>
+                        <li>Type: Schedule Trigger</li>
+                        <li>Mode: Cron Expression</li>
+                        <li>Expression: 0 6 * * 1</li>
+                        <li>(Means: At 6:00 AM, every Monday)</li>
+                    </ul>
+
+                    <div class="info">
+                        <div class="icon">⏰ Cron Made Simple:</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">
+                        <strong>0 6 * * 1</strong> = Minute Hour Day Month Weekday<br>
+                        Use crontab.guru to generate expressions easily!
+                        </p>
+                    </div>
+
+                    <p><strong>Node 2: RSS Aggregate</strong></p>
+                    <ul>
+                        <li>Type: RSS Read (add 5 of these in parallel)</li>
+                        <li>URLs: TechCrunch, Wired, your industry blogs</li>
+                        <li>Limit: 3 items per feed</li>
+                    </ul>
+
+                    <p><strong>Node 3: Merge RSS Feeds</strong></p>
+                    <ul>
+                        <li>Type: Merge</li>
+                        <li>Mode: Combine All</li>
+                        <li>Connects all 5 RSS nodes</li>
+                    </ul>
+
+                    <p><strong>Node 4: OpenAI Summarizer</strong></p>
+                    <ul>
+                        <li>Type: OpenAI</li>
+                        <li>Model: gpt-4o-mini (cheaper for bulk)</li>
+                        <li>Execute once for each item (toggle "Execute Once")</li>
+                        <li>Prompt:</li>
+                    </ul>
+                    <div class="code-block">Summarize this article in exactly 3 sentences. Make it engaging and highlight why readers should care.
+
+Article: {{$json.title}}
+{{$json.content}}
+
+Format:
+Title: [Article Title]
+Summary: [Your 3 sentences]
+Link: {{$json.link}}</div>
+
+                    <p><strong>Node 5: Build HTML Email</strong></p>
+                    <ul>
+                        <li>Type: Code Node</li>
+                        <li>Code:</li>
+                    </ul>
+                    <div class="code-block">const articles = $input.all().map(item => {
+  const data = item.json.message.content;
+  return `
+    <div style="margin-bottom: 30px;">
+      <h2 style="color: #667eea;">${data.title}</h2>
+      <p style="line-height: 1.6;">${data.summary}</p>
+      <a href="${data.link}" style="color: #ff6b6b;">Read More →</a>
+    </div>
+  `;
+}).join('');
+
+return [{
+  json: {
+    html: `
+      <html>
+        <body style="font-family: Arial; max-width: 600px; margin: 0 auto; padding: 20px;">
+          <h1>Your Weekly Industry Roundup 📰</h1>
+          <p>Here are the top stories from this week:</p>
+          ${articles}
+          <hr>
+          <p style="color: #666; font-size: 12px;">
+            You're receiving this because you subscribed at example.com
+          </p>
+        </body>
+      </html>
+    `
+  }
+}];</div>
+
+                    <p><strong>Node 6: Send Email</strong></p>
+                    <ul>
+                        <li>Type: Mailchimp or SendGrid</li>
+                        <li>To: Your subscriber list</li>
+                        <li>Subject: Your Weekly Roundup - {{$now.format('MMMM DD')}}</li>
+                        <li>HTML Body: {{$json.html}}</li>
+                    </ul>
+
+                    <div class="success">
+                        <div class="icon">🎉 Result:</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">Every Monday, your subscribers get a beautifully formatted newsletter with curated industry news. Zero manual work after setup!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PIPELINE 4 -->
+            <div class="workflow-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>🎙️ PIPELINE: Podcast to 10+ Content Pieces</h3>
+                    <p><strong>Goal:</strong> One podcast recording becomes blog post, social quotes, audiograms, and newsletter</p>
+
+                    <h4>Workflow Structure:</h4>
+                    <div class="node-diagram">
+                        <div>1. Dropbox Trigger (new audio file)</div>
+                        <div class="arrow">↓</div>
+                        <div>2. Whisper API (transcribe)</div>
+                        <div class="arrow">↓</div>
+                        <div>3. OpenAI (create multiple formats)</div>
+                        <div class="arrow">↓ Splits to 4 branches ↓</div>
+                        <div>4a. Blog Post | 4b. Social Quotes | 4c. Show Notes | 4d. Email</div>
+                    </div>
+
+                    <h4>Quick Setup:</h4>
+
+                    <p><strong>Node 1: Dropbox Trigger</strong></p>
+                    <ul>
+                        <li>Type: Dropbox Trigger</li>
+                        <li>Trigger On: File Created</li>
+                        <li>Folder: /Podcasts/</li>
+                    </ul>
+
+                    <p><strong>Node 2: Download File</strong></p>
+                    <ul>
+                        <li>Type: Dropbox</li>
+                        <li>Operation: Download File</li>
+                        <li>Path: {{$json.path}}</li>
+                    </ul>
+
+                    <p><strong>Node 3: Transcribe with Whisper</strong></p>
+                    <ul>
+                        <li>Type: HTTP Request</li>
+                        <li>URL: https://api.openai.com/v1/audio/transcriptions</li>
+                        <li>Method: POST</li>
+                        <li>Body: Multipart form data</li>
+                        <li>File: {{$binary.data}}</li>
+                        <li>Model: whisper-1</li>
+                    </ul>
+
+                    <p><strong>Node 4: AI Content Generator</strong></p>
+                    <ul>
+                        <li>Type: OpenAI</li>
+                        <li>Model: gpt-4o</li>
+                        <li>Prompt:</li>
+                    </ul>
+                    <div class="code-block">From this podcast transcript, create:
+
+1. Blog Post (800 words, SEO-optimized, H2 subheadings)
+2. 5 Social Media Quotes (60 chars each, tweetable)
+3. Show Notes (bullet points, timestamps, key takeaways)
+4. Email Teaser (100 words, compelling hook)
+
+Transcript: {{$json.text}}
+
+Format as JSON with keys: blogPost, quotes, showNotes, emailTeaser</div>
+
+                    <p><strong>Nodes 5-8: Distribute Content</strong></p>
+                    <ul>
+                        <li>Parse JSON and split into branches</li>
+                        <li>5a: WordPress (publish blog post)</li>
+                        <li>5b: Twitter (post quotes as thread)</li>
+                        <li>5c: Notion (save show notes)</li>
+                        <li>5d: Mailchimp (send email to subscribers)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PIPELINE 5 -->
+            <div class="workflow-step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>⭐ PIPELINE: Customer Testimonial Aggregator</h3>
+                    <p><strong>Goal:</strong> Monitor social media for mentions, get permission, create case studies</p>
+
+                    <h4>Workflow Structure:</h4>
+                    <div class="node-diagram">
+                        <div>1. Twitter Search (hourly for brand mentions)</div>
+                        <div class="arrow">↓</div>
+                        <div>2. AI Filter (identify positive reviews)</div>
+                        <div class="arrow">↓</div>
+                        <div>3. Send DM (request permission)</div>
+                        <div class="arrow">↓</div>
+                        <div>4. Wait for Reply (webhook)</div>
+                        <div class="arrow">↓</div>
+                        <div>5. Create Testimonial Graphic (Canva)</div>
+                        <div class="arrow">↓</div>
+                        <div>6. Post to Social + Add to Website</div>
+                    </div>
+
+                    <h4>Key Nodes:</h4>
+
+                    <p><strong>Node 1: Twitter Search</strong></p>
+                    <ul>
+                        <li>Type: Twitter V2</li>
+                        <li>Operation: Search Tweets</li>
+                        <li>Query: "YourBrand" OR "@YourHandle" -is:retweet</li>
+                        <li>Max Results: 10</li>
+                    </ul>
+
+                    <p><strong>Node 2: AI Sentiment Filter</strong></p>
+                    <ul>
+                        <li>Type: OpenAI</li>
+                        <li>Prompt:</li>
+                    </ul>
+                    <div class="code-block">Analyze this tweet about our brand. Is it positive, negative, or neutral?
+If positive, rate how good as a testimonial (1-10).
+
+Tweet: {{$json.text}}
+
+Respond in JSON:
+{
+  "sentiment": "positive/negative/neutral",
+  "testimonial_score": 0-10,
+  "reason": "brief explanation"
+}</div>
+
+                    <p><strong>Node 3: IF Statement</strong></p>
+                    <ul>
+                        <li>Type: IF</li>
+                        <li>Condition: {{$json.testimonial_score}} > 7</li>
+                        <li>True path continues, False path ends</li>
+                    </ul>
+
+                    <p><strong>Node 4: Send Permission Request</strong></p>
+                    <ul>
+                        <li>Type: Twitter V2</li>
+                        <li>Operation: Send Direct Message</li>
+                        <li>To: {{$json.author_id}}</li>
+                        <li>Message: "Hi! We loved your tweet about us! Would you mind if we featured it on our website and social media? 😊"</li>
+                    </ul>
+
+                    <p><strong>Remaining Nodes:</strong></p>
+                    <p>Set up a webhook to receive replies, then create graphics and post approved testimonials automatically.</p>
+
+                    <div class="warning">
+                        <div class="icon">⚖️ Legal Note:</div>
+                        <p style="margin-top: 0.4rem; margin-bottom: 0;">ALWAYS get permission before using customer content commercially. This workflow automates the ask, not the decision!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 7 -->
+            <h2>🔧 Section 7: Testing & Troubleshooting</h2>
+
+            <h3>How to Test Your Workflows</h3>
+
+            <div class="workflow-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Test Individual Nodes</h3>
+                    <ul>
+                        <li>Click on a node</li>
+                        <li>Click "Execute Node" button</li>
+                        <li>Check the output panel below (shows data returned)</li>
+                        <li>Green checkmark = success</li>
+                        <li>Red X = error (click to see details)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Test Entire Workflow</h3>
+                    <ul>
+                        <li>Click "Execute Workflow" (top toolbar)</li>
+                        <li>Watch data flow through each node (animated)</li>
+                        <li>Each node lights up when executing</li>
+                        <li>Check the "Executions" tab to see history</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Common Errors & Solutions</h3>
+
+            <div class="card">
+                <h4>❌ Error: "No data returned"</h4>
+                <p><strong>Cause:</strong> Previous node didn't output anything</p>
+                <p><strong>Fix:</strong></p>
+                <ul>
+                    <li>Check if previous node executed successfully</li>
+                    <li>For RSS: Make sure your feed URL is correct</li>
+                    <li>For APIs: Check if your credentials are valid</li>
+                    <li>Use "Execute Node" on each step to find where data stops flowing</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>❌ Error: "Authentication failed"</h4>
+                <p><strong>Cause:</strong> Invalid or expired API key</p>
+                <p><strong>Fix:</strong></p>
+                <ul>
+                    <li>Go to the service's developer portal</li>
+                    <li>Generate a new API key</li>
+                    <li>In n8n: Click node → Credentials → Edit → Paste new key</li>
+                    <li>For OAuth: Click "Reconnect" and re-authorize</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>❌ Error: "Rate limit exceeded"</h4>
+                <p><strong>Cause:</strong> Too many API calls too quickly</p>
+                <p><strong>Fix:</strong></p>
+                <ul>
+                    <li>Add a "Wait" node between API calls (2-5 seconds)</li>
+                    <li>Reduce polling frequency (check every 2 hours instead of 30 min)</li>
+                    <li>Check API's rate limits documentation</li>
+                    <li>Upgrade to higher tier if needed (usually $10-20/month)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>❌ Error: "Cannot read property of undefined"</h4>
+                <p><strong>Cause:</strong> Trying to access data that doesn't exist</p>
+                <p><strong>Fix:</strong></p>
+                <ul>
+                    <li>Check the exact field name in previous node's output</li>
+                    <li>Use the "Expression Editor" (〒 icon) to see available fields</li>
+                    <li>Common mistake: {{$json.title}} should be {{$json["title"]}} if title has spaces</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>❌ Error: "Workflow didn't trigger"</h4>
+                <p><strong>Cause:</strong> Trigger conditions not met or workflow inactive</p>
+                <p><strong>Fix:</strong></p>
+                <ul>
+                    <li>Check if "Active" toggle is ON (should be green)</li>
+                    <li>For RSS: Make sure new content actually exists</li>
+                    <li>For Schedule: Check timezone settings (Settings → Timezone)</li>
+                    <li>For Webhooks: Test the URL with a tool like Postman</li>
+                </ul>
+            </div>
+
+            <h3>Debugging Checklist</h3>
+            <div class="checklist">
+                <div class="checklist-item">☐ Is the workflow Active? (green toggle)</div>
+                <div class="checklist-item">☐ Did I save after making changes?</div>
+                <div class="checklist-item">☐ Are all credentials valid and connected?</div>
+                <div class="checklist-item">☐ Does each node have green checkmark after executing?</div>
+                <div class="checklist-item">☐ Am I using the correct variable names? ({{$json.field}})</div>
+                <div class="checklist-item">☐ Did I check the "Executions" tab for error messages?</div>
+                <div class="checklist-item">☐ Have I hit any API rate limits?</div>
+            </div>
+
+            <div class="tip">
+                <div class="icon">🎯 Pro Debugging Tip:</div>
+                <p style="margin-top: 0.4rem; margin-bottom: 0;">Add a "Send Email" node at the end of your workflow. If it fails silently, you'll get an email with the error message. Much better than wondering why nothing happened!</p>
+            </div>
+
+            <!-- SECTION 8 -->
+            <h2>🚦 Section 8: Going Live & Maintenance</h2>
+
+            <h3>Before You Activate for Real Use</h3>
+
+            <div class="checklist">
+                <div class="checklist-item">☑️ Test with fake data first</div>
+                <div class="checklist-item">☑️ Add error notifications (email yourself on failure)</div>
+                <div class="checklist-item">☑️ Set reasonable rate limits</div>
+                <div class="checklist-item">☑️ Document what each workflow does (in workflow notes)</div>
+                <div class="checklist-item">☑️ Export workflow JSON as backup</div>
+                <div class="checklist-item">☑️ Check API costs won't surprise you</div>
+                <div class="checklist-item">☑️ Verify data privacy compliance (GDPR if EU customers)</div>
+            </div>
+
+            <h3>Hosting Options Comparison</h3>
+
+            <table class="comparison-table">
+                <tr>
+                    <th>Method</th>
+                    <th>Cost</th>
+                    <th>Uptime</th>
+                    <th>Setup</th>
+                    <th>Best For</th>
+                </tr>
+                <tr>
+                    <td><strong>Desktop App</strong></td>
+                    <td>Free</td>
+                    <td>Only when PC on</td>
+                    <td>Easy</td>
+                    <td>Testing, personal use</td>
+                </tr>
+                <tr>
+                    <td><strong>n8n Cloud</strong></td>
+                    <td>$20/mo</td>
+                    <td>99.9%</td>
+                    <td>Easiest</td>
+                    <td>Small businesses, beginners</td>
+                </tr>
+                <tr>
+                    <td><strong>VPS (DigitalOcean)</strong></td>
+                    <td>$6-12/mo</td>
+                    <td>99%+</td>
+                    <td>Medium</td>
+                    <td>Tech-savvy users, control</td>
+                </tr>
+                <tr>
+                    <td><strong>Railway.app</strong></td>
+                    <td>$5/mo</td>
+                    <td>99%+</td>
+                    <td>Easy</td>
+                    <td>Developers, one-click deploy</td>
+                </tr>
+                <tr>
+                    <td><strong>Docker on NAS</strong></td>
+                    <td>Free</td>
+                    <td>95%+</td>
+                    <td>Hard</td>
+                    <td>Home automation enthusiasts</td>
+                </tr>
+            </table>
+
+            <div class="info">
+                <div class="icon">💡 Recommendation:</div>
+                <p style="margin-top: 0.4rem; margin-bottom: 0;">Start with n8n Cloud for 1 month. If you use it heavily and feel comfortable, move to Railway.app to save money. If you barely use it, desktop app is fine.</p>
+            </div>
+
+            <h3>Self-Hosting on Railway (Step-by-Step)</h3>
+
+            <ol>
+                <li>Go to <strong>railway.app</strong></li>
+                <li>Sign up with GitHub</li>
+                <li>Click "New Project"</li>
+                <li>Select "Deploy n8n" (it's in the template list)</li>
+                <li>Click "Deploy"</li>
+                <li>Wait 2-3 minutes</li>
+                <li>Click "Generate Domain" to get your URL</li>
+                <li>Open the URL → n8n is live!</li>
+            </ol>
+
+            <div class="code-block">Your n8n will be at: your-project.railway.app
+Cost: $5/month for unlimited workflows</div>
+
+            <h3>Weekly Maintenance Tasks</h3>
+
+            <div class="checklist">
+                <div class="checklist-item"><strong>Monday:</strong> Check "Executions" tab for any failed workflows</div>
+                <div class="checklist-item"><strong>Wednesday:</strong> Review API costs (OpenAI dashboard, Twitter developer)</div>
+                <div class="checklist-item"><strong>Friday:</strong> Export workflow JSON backups</div>
+                <div class="checklist-item"><strong>Monthly:</strong> Update n8n to latest version (Settings → About)</div>
+                <div class="checklist-item"><strong>Quarterly:</strong> Review and optimize slow workflows</div>
+            </div>
+
+            <h3>Backup Strategy</h3>
+
+            <div class="workflow-step">
+                <div class="step-number">💾</div>
+                <div class="step-content">
+                    <h3>How to Export Workflows</h3>
+                    <ol>
+                        <li>Open workflow</li>
+                        <li>Click "..." (3 dots menu)</li>
+                        <li>Select "Download"</li>
+                        <li>Save the .json file to Google Drive/Dropbox</li>
+                        <li>Do this monthly for all important workflows</li>
+                    </ol>
+
+                    <h4>How to Import Workflows</h4>
+                    <ol>
+                        <li>Click "Import from File"</li>
+                        <li>Select your .json file</li>
+                        <li>Re-connect credentials</li>
+                        <li>Test before activating</li>
+                    </ol>
+                </div>
+            </div>
+
+            <h3>Scaling Up: When You're Ready</h3>
+
+            <div class="card">
+                <h4>Signs You've Outgrown Basic Setup:</h4>
+                <ul>
+                    <li>You have 10+ active workflows</li>
+                    <li>Processing 1000+ items per day</li>
+                    <li>Need team collaboration</li>
+                    <li>Workflows timing out or failing due to volume</li>
+                </ul>
+
+                <h4>Next Steps:</h4>
+                <ul>
+                    <li>Upgrade to n8n Pro ($50/month for teams)</li>
+                    <li>Use Queue Mode for better performance</li>
+                    <li>Set up separate n8n instances for different tasks</li>
+                    <li>Consider hiring n8n consultant for optimization</li>
+                </ul>
+            </div>
+
+            <h2>🎓 Advanced Tips for Beginners</h2>
+
+            <div class="tip">
+                <div class="icon">1️⃣ Use Function Nodes for Complex Logic</div>
+                <p style="margin-top: 0.4rem; margin-bottom: 0;">When IF nodes get messy, switch to Code nodes. JavaScript is easier than it looks, and ChatGPT can write the code for you!</p>
+            </div>
+
+            <div class="tip">
+                <div class="icon">2️⃣ Set Up Error Workflows</div>
+                <p style="margin-top: 0.4rem; margin-bottom: 0;">Create a special workflow that gets triggered by errors in other workflows. Have it email you with details. (Settings → Error Workflow)</p>
+            </div>
+
+            <div class="tip">
+                <div class="icon">3️⃣ Use Sticky Notes</div>
+                <p style="margin-top: 0.4rem; margin-bottom: 0;">Right-click canvas → Add Sticky Note. Document what each section does. Future you will thank present you!</p>
+            </div>
+
+            <div class="tip">
+                <div class="icon">4️⃣ Join the Community</div>
+                <p style="margin-top: 0.4rem; margin-bottom: 0;">n8n community forum (community.n8n.io) has thousands of shared workflows. Don't reinvent the wheel—find similar workflows and adapt them.</p>
+            </div>
+
+            <div class="tip">
+                <div class="icon">5️⃣ Start a Success Log</div>
+                <p style="margin-top: 0.4rem; margin-bottom: 0;">Keep a simple document: "Workflow name | Time saved per week | Status". Watch your efficiency compound!</p>
+            </div>
+
+            <h2>📊 ROI Tracking Template</h2>
+
+            <div class="card" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);">
+                <h3>Calculate Your Time Savings</h3>
+                <table class="comparison-table">
+                    <tr>
+                        <th>Task</th>
+                        <th>Before (hours/week)</th>
+                        <th>After (hours/week)</th>
+                        <th>Saved</th>
+                    </tr>
+                    <tr>
+                        <td>Social media posting</td>
+                        <td>5</td>
+                        <td>0.5</td>
+                        <td>4.5h</td>
+                    </tr>
+                    <tr>
+                        <td>Newsletter creation</td>
+                        <td>3</td>
+                        <td>0.5</td>
+                        <td>2.5h</td>
+                    </tr>
+                    <tr>
+                        <td>Content repurposing</td>
+                        <td>4</td>
+                        <td>1</td>
+                        <td>3h</td>
+                    </tr>
+                    <tr>
+                        <td>Customer data entry</td>
+                        <td>2</td>
+                        <td>0</td>
+                        <td>2h</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3"><strong>Total Weekly Savings:</strong></td>
+                        <td><strong>12 hours</strong></td>
+                    </tr>
+                </table>
+                <p style="margin-top: 1rem;"><strong>Monthly:</strong> 48 hours saved<br>
+                <strong>At $50/hour:</strong> $2,400/month value<br>
+                <strong>n8n Cost:</strong> $20/month (Cloud) or $0 (self-hosted)<br>
+                <strong>ROI:</strong> 12,000% or infinite 🚀</p>
+            </div>
+
+            <h2>🏁 Your 30-Day Action Plan</h2>
+
+            <div class="workflow-step">
+                <div class="step-number">Week 1</div>
+                <div class="step-content">
+                    <h3>Getting Started</h3>
+                    <ul>
+                        <li>Day 1-2: Install n8n, explore interface</li>
+                        <li>Day 3-4: Set up API keys for 3 services you use most</li>
+                        <li>Day 5-7: Build "Blog to Twitter" workflow (Section 5)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">Week 2</div>
+                <div class="step-content">
+                    <h3>Building Confidence</h3>
+                    <ul>
+                        <li>Import 3 templates from n8n community</li>
+                        <li>Modify one template for your specific needs</li>
+                        <li>Build your second workflow from scratch</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">Week 3</div>
+                <div class="step-content">
+                    <h3>Expanding Automation</h3>
+                    <ul>
+                        <li>Build 2 more workflows from Section 6</li>
+                        <li>Set up error notifications</li>
+                        <li>Document each workflow with sticky notes</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">Week 4</div>
+                <div class="step-content">
+                    <h3>Optimization & Scaling</h3>
+                    <ul>
+                        <li>Review execution logs, fix any errors</li>
+                        <li>Calculate time saved (use ROI template)</li>
+                        <li>Plan next 3 workflows</li>
+                        <li>Consider upgrading hosting if needed</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>🎉 Congratulations!</h2>
+
+            <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-left: none;">
+                <h3 style="color: white;">You're Now an n8n Content Automation Expert!</h3>
+                <p style="color: white;">You've learned:</p>
+                <ul style="color: white;">
+                    <li>✅ How to install and use n8n</li>
+                    <li>✅ API authentication for major platforms</li>
+                    <li>✅ Building workflows from scratch</li>
+                    <li>✅ 5 production-ready content pipelines</li>
+                    <li>✅ Troubleshooting and testing</li>
+                    <li>✅ Maintenance and scaling strategies</li>
+                </ul>
+                <p style="margin-top: 1rem; color: white; font-weight: bold;">You're saving 10-15 hours per week. That's 600+ hours per year back in your life. What will you create with that time?</p>
+            </div>
+
+            <h2>📚 Essential Resources</h2>
+
+            <div class="card">
+                <h4>Official Resources:</h4>
+                <ul>
+                    <li><strong>Documentation:</strong> <a href="https://docs.n8n.io" class="resource-link">docs.n8n.io</a></li>
+                    <li><strong>Community Forum:</strong> <a href="https://community.n8n.io" class="resource-link">community.n8n.io</a></li>
+                    <li><strong>YouTube Channel:</strong> <a href="https://youtube.com/@n8n-io" class="resource-link">youtube.com/@n8n-io</a></li>
+                    <li><strong>Workflow Templates:</strong> <a href="https://n8n.io/workflows" class="resource-link">n8n.io/workflows</a></li>
+                </ul>
+
+                <h4>Community:</h4>
+                <ul>
+                    <li><strong>Discord:</strong> discord.gg/n8n (most active, real-time help)</li>
+                    <li><strong>Reddit:</strong> r/n8n (tips, showcases)</li>
+                    <li><strong>Twitter:</strong> @n8n_io (updates, inspiration)</li>
+                </ul>
+
+                <h4>Learning:</h4>
+                <ul>
+                    <li><strong>Cron Generator:</strong> crontab.guru (schedule help)</li>
+                    <li><strong>JSON Formatter:</strong> jsonformatter.org (debug API responses)</li>
+                    <li><strong>Regex Tester:</strong> regex101.com (for text parsing)</li>
+                </ul>
+            </div>
+
+            <h2>❓ Still Have Questions?</h2>
+
+            <div class="info">
+                <div class="icon">🆘 Where to Get Help:</div>
+                <ul style="margin-top: 0.5rem; margin-bottom: 0;">
+                    <li><strong>Technical Issues:</strong> n8n Discord #help channel (response in &lt;1 hour)</li>
+                    <li><strong>Workflow Ideas:</strong> Community Forum "Share Your Work" section</li>
+                    <li><strong>API Questions:</strong> The specific service's documentation + n8n docs</li>
+                    <li><strong>Code Assistance:</strong> ChatGPT can write n8n code snippets for you!</li>
+                </ul>
+            </div>
+
+            <div class="warning">
+                <div class="icon">🚨 When Asking for Help:</div>
+                <ul style="margin-top: 0.5rem; margin-bottom: 0;">
+                    <li>1. Export your workflow JSON and share it</li>
+                    <li>2. Copy the exact error message</li>
+                    <li>3. Describe what you expected vs what happened</li>
+                    <li>4. Mention n8n version (Settings → About)</li>
+                    <li>5. Remove any API keys before sharing!</li>
+                </ul>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem; padding: 1rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 8px;">
+                <h3 style="color: white; margin-bottom: 0.5rem;">Ready to Automate Your Content Empire?</h3>
+                <p style="color: white; font-size: 1.1rem; margin: 0;">Start with one workflow today. Your future self will thank you! 🚀</p>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem; padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                <p style="font-size: 0.85rem; color: #6c757d;">📱 Save this guide to your home screen for offline access</p>
+                <p style="font-size: 0.75rem; color: #adb5bd; margin-top: 0.5rem;">Complete Beginner's Guide | Last updated: February 2026</p>
+                <p style="font-size: 0.7rem; color: #ced4da; margin-top: 0.5rem;">Made with ❤️ for small business owners who want their time back</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
